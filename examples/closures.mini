@@ -1,0 +1,32 @@
+# Closures and block scoping.
+# Each counter captures its own `count` variable from the scope where
+# make_counter ran, and keeps mutating it after that scope has exited.
+fn make_counter(start) {
+    let count = start;
+    fn increment() {
+        count = count + 1;
+        return count;
+    }
+    return increment;
+}
+
+let counter_a = make_counter(0);
+let counter_b = make_counter(100);
+print(counter_a());   # 1
+print(counter_a());   # 2
+print(counter_b());   # 101 — independent state
+print(counter_a());   # 3
+
+# Block scope: the inner `x` shadows the outer one only inside the block.
+let x = "outer";
+{
+    let x = "inner";
+    print(x);
+}
+print(x);
+
+# Strings and builtins.
+let name = "Mini";
+print("Hello from " + name + "!");
+print(len(name));
+print(sqrt(144));
